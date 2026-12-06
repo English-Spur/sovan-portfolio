@@ -124,7 +124,6 @@
     }
     img, svg, iframe { max-width: 100%; height: auto; }
 
-    /* Container: bulletproof no-overflow */
     .container {
       width: 100%;
       max-width: var(--content);
@@ -329,7 +328,7 @@
     /* Switcher UI */
     .switcher-bar { display: flex; align-items: center; gap: 8px; }
     .seg-btn {
-      display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:7px 11px; border-radius:10px;
+      display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:6px 9px; border-radius:8px;
       font-size:11px; font-weight:750; border:1px solid var(--line); background: color-mix(in srgb,var(--paper) 50%, white);
       color: var(--muted); cursor:pointer; transition:.2s; white-space: nowrap;
     }
@@ -372,7 +371,7 @@
       .profile-frame { max-width: 400px; margin-inline: auto; }
     }
     @media(max-width:767px) {
-      .container { padding-inline: 18px; }
+      .container { padding-inline: 16px; }
       .section { padding-block: 56px; }
       .section-head { margin-bottom: 24px; }
       .hero { padding: 92px 0 48px; }
@@ -394,7 +393,7 @@
       .dark-panel { padding: 20px !important; }
     }
     @media(max-width:480px) {
-      .container { padding-inline: 14px; }
+      .container { padding-inline: 12px; }
       .hero-title { font-size: clamp(28px, 12vw, 42px); }
       .hero-role { font-size: clamp(15px, 5vw, 19px); }
       .eyebrow { font-size: 10px; padding: 5px 9px; }
@@ -408,11 +407,15 @@
       .award-img-grid img { height: 100px; }
       .award-img-grid .img-full { height: 140px; }
       .award-img-single img { height: 190px; }
+      
+      .seg-btn { padding: 5px 7px; font-size: 10px; }
+      .seg-btn i { font-size: 10px; }
+      .nav-controls { gap: 4px !important; }
     }
     @media(max-width:360px) {
-      .container { padding-inline: 12px; }
+      .container { padding-inline: 10px; }
       .hero-title { font-size: 26px; }
-      .seg-btn { padding: 6px 8px; font-size: 10px; }
+      .seg-btn { padding: 4px 6px; font-size: 9px; }
     }
     @media(prefers-reduced-motion:reduce) {
       html { scroll-behavior:auto; }
@@ -424,16 +427,19 @@
 
 <body data-theme="emerald" data-lang="en">
   <header class="navbar fixed top-0 inset-x-0 z-50">
-    <nav class="container" aria-label="Main navigation" style="padding-inline: 18px;">
-      <div class="flex h-[68px] items-center justify-between gap-2">
+    <nav class="container" aria-label="Main navigation" style="padding-inline: 16px;">
+      <div class="flex h-[64px] items-center justify-between gap-2">
+        
+        <!-- Brand / Logo (Text visible on ALL screens) -->
         <a href="#home" class="flex items-center gap-2 shrink-0 min-w-0" aria-label="Sovan Kapri home">
           <img src="skk.png" alt="SK Logo" class="h-9 w-auto object-contain rounded-lg flex-shrink-0">
-          <span class="min-w-0 hidden sm:block">
-            <span class="brand-title block text-sm font-extrabold tracking-[.06em] truncate">SOVAN KAPRI</span>
-            <span class="brand-sub block text-[10px] font-medium truncate" data-i18n="nav.brandsub">Trainer & Retail Expert</span>
+          <span class="min-w-0 block">
+            <span class="brand-title block text-[13px] sm:text-sm font-extrabold tracking-[.06em] truncate leading-tight">SOVAN KAPRI</span>
+            <span class="brand-sub block text-[9px] sm:text-[10px] font-medium truncate leading-tight" data-i18n="nav.brandsub">Trainer & Retail Expert</span>
           </span>
         </a>
 
+        <!-- Desktop Navigation Links -->
         <div class="hidden xl:flex items-center gap-5">
           <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
           <a class="nav-link" href="#vision" data-i18n="nav.vision">Vision & Mission</a>
@@ -443,15 +449,19 @@
           <a class="nav-link" href="#gallery" data-i18n="nav.gallery">Gallery</a>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <div class="hidden sm:flex items-center rounded-xl border overflow-hidden" style="border-color:var(--line)">
+        <!-- Right Side Controls: Visible on ALL screens -->
+        <div class="nav-controls flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+          
+          <!-- Language Switcher -->
+          <div class="flex items-center rounded-lg border overflow-hidden" style="border-color:var(--line)">
             <button class="seg-btn !rounded-none !border-0" data-lang-btn="en" style="border-radius:0">EN</button>
             <button class="seg-btn !rounded-none !border-0" data-lang-btn="bn" style="border-radius:0">বাংলা</button>
           </div>
 
-          <div class="theme-picker hidden md:block">
+          <!-- Theme Picker -->
+          <div class="theme-picker">
             <button id="themeToggle" class="seg-btn" aria-label="Change theme" aria-expanded="false">
-              <i class="fa-solid fa-palette"></i> <span class="hidden lg:inline" data-i18n="nav.theme">Theme</span>
+              <i class="fa-solid fa-palette"></i> <span class="hidden md:inline" data-i18n="nav.theme">Theme</span>
             </button>
             <div id="themeMenu" class="theme-menu" role="menu">
               <button class="theme-option" data-theme-opt="emerald" role="menuitem"><span class="theme-dot" style="background:linear-gradient(135deg,#059669,#0891b2)"></span> <span data-i18n="theme.emerald">Emerald</span></button>
@@ -463,35 +473,19 @@
             </div>
           </div>
 
-          <a href="#contact" class="button button-primary hidden lg:inline-flex !min-h-[40px] !py-2 !px-3" data-i18n="nav.contact">Contact</a>
+          <!-- Contact Button -->
+          <a href="#contact" class="button button-primary hidden md:inline-flex !min-h-[36px] !py-1.5 !px-3 !text-[11px]" data-i18n="nav.contact">Contact</a>
 
-          <button id="menuToggle" class="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg border flex-shrink-0" style="border-color:var(--line);background:color-mix(in srgb,var(--paper) 60%,white);color:var(--ink)" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <!-- Hamburger Menu (Mobile) -->
+          <button id="menuToggle" class="xl:hidden flex h-8 w-8 items-center justify-center rounded-lg border flex-shrink-0 ml-0.5" style="border-color:var(--line);background:color-mix(in srgb,var(--paper) 60%,white);color:var(--ink)" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
             <i id="menuIcon" class="fa-solid fa-bars text-sm"></i>
           </button>
         </div>
       </div>
 
-      <div id="mobileMenu" class="pb-4 lg:hidden">
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobileMenu" class="pb-4 xl:hidden">
         <div class="rounded-xl border p-2 shadow-lg" style="border-color:var(--line);background:color-mix(in srgb,var(--paper) 30%,white)">
-          <div class="mobile-toolbar">
-            <div class="flex items-center rounded-lg border overflow-hidden" style="border-color:var(--line)">
-              <button class="seg-btn !rounded-none !border-0" data-lang-btn="en" style="border-radius:0">EN</button>
-              <button class="seg-btn !rounded-none !border-0" data-lang-btn="bn" style="border-radius:0">বাংলা</button>
-            </div>
-            <div class="theme-picker ml-auto">
-              <button id="themeToggleM" class="seg-btn" aria-label="Change theme" aria-expanded="false">
-                <i class="fa-solid fa-palette"></i> <span data-i18n="nav.theme">Theme</span>
-              </button>
-              <div id="themeMenuM" class="theme-menu" role="menu">
-                <button class="theme-option" data-theme-opt="emerald" role="menuitem"><span class="theme-dot" style="background:linear-gradient(135deg,#059669,#0891b2)"></span> <span data-i18n="theme.emerald">Emerald</span></button>
-                <button class="theme-option" data-theme-opt="ocean" role="menuitem"><span class="theme-dot" style="background:linear-gradient(135deg,#0284c7,#06b6d4)"></span> <span data-i18n="theme.ocean">Ocean</span></button>
-                <button class="theme-option" data-theme-opt="royal" role="menuitem"><span class="theme-dot" style="background:linear-gradient(135deg,#7c3aed,#db2777)"></span> <span data-i18n="theme.royal">Royal</span></button>
-                <button class="theme-option" data-theme-opt="sunset" role="menuitem"><span class="theme-dot" style="background:linear-gradient(135deg,#ea580c,#db2777)"></span> <span data-i18n="theme.sunset">Sunset</span></button>
-                <button class="theme-option" data-theme-opt="rose" role="menuitem"><span class="theme-dot" style="background:linear-gradient(135deg,#e11d48,#a21caf)"></span> <span data-i18n="theme.rose">Rose</span></button>
-                <button class="theme-option" data-theme-opt="midnight" role="menuitem"><span class="theme-dot" style="background:linear-gradient(135deg,#34d399,#38bdf8)"></span> <span data-i18n="theme.midnight">Midnight</span></button>
-              </div>
-            </div>
-          </div>
           <a class="mobile-link" href="#about" data-i18n="nav.about">About</a>
           <a class="mobile-link" href="#vision" data-i18n="nav.vision">Vision & Mission</a>
           <a class="mobile-link" href="#coaching" data-i18n="nav.coaching">Coaching Career</a>
@@ -1272,7 +1266,6 @@
         });
       }
       setupThemePicker("themeToggle", "themeMenu");
-      setupThemePicker("themeToggleM", "themeMenuM");
 
       document.querySelectorAll("[data-theme-opt]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1415,7 +1408,6 @@
       closeCertListBtn.addEventListener("click", closeCertList);
       certListModal.addEventListener("click", e => { if (e.target === certListModal) closeCertList(); });
 
-      /* PDF Generator */
       document.getElementById('downloadProfilePdf').addEventListener('click', async function() {
         if (!window.jspdf || !window.jspdf.jsPDF) {
           alert(currentLang === "bn" ? 'PDF টুল লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।' : 'The PDF tool could not load. Please check your internet connection and try again.');
