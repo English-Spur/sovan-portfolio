@@ -391,6 +391,9 @@
       .profile-note { margin: -12px 8px 0; }
       .hero-grid .button { width: 100%; }
       .dark-panel { padding: 20px !important; }
+      
+      /* Hide brand text on smaller mobile to make room for controls */
+      .brand-text { display: none !important; }
     }
     @media(max-width:480px) {
       .container { padding-inline: 12px; }
@@ -408,6 +411,7 @@
       .award-img-grid .img-full { height: 140px; }
       .award-img-single img { height: 190px; }
       
+      /* Make switchers even more compact on very small screens */
       .seg-btn { padding: 5px 7px; font-size: 10px; }
       .seg-btn i { font-size: 10px; }
       .nav-controls { gap: 4px !important; }
@@ -430,12 +434,12 @@
     <nav class="container" aria-label="Main navigation" style="padding-inline: 16px;">
       <div class="flex h-[64px] items-center justify-between gap-2">
         
-        <!-- Brand / Logo (Text visible on ALL screens) -->
+        <!-- Brand / Logo -->
         <a href="#home" class="flex items-center gap-2 shrink-0 min-w-0" aria-label="Sovan Kapri home">
           <img src="skk.png" alt="SK Logo" class="h-9 w-auto object-contain rounded-lg flex-shrink-0">
-          <span class="min-w-0 block">
-            <span class="brand-title block text-[13px] sm:text-sm font-extrabold tracking-[.06em] truncate leading-tight">SOVAN KAPRI</span>
-            <span class="brand-sub block text-[9px] sm:text-[10px] font-medium truncate leading-tight" data-i18n="nav.brandsub">Trainer & Retail Expert</span>
+          <span class="brand-text min-w-0 hidden lg:block">
+            <span class="brand-title block text-sm font-extrabold tracking-[.06em] truncate">SOVAN KAPRI</span>
+            <span class="brand-sub block text-[10px] font-medium truncate" data-i18n="nav.brandsub">Trainer & Retail Expert</span>
           </span>
         </a>
 
@@ -450,7 +454,7 @@
         </div>
 
         <!-- Right Side Controls: Visible on ALL screens -->
-        <div class="nav-controls flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <div class="nav-controls flex items-center gap-1.5 sm:gap-2">
           
           <!-- Language Switcher -->
           <div class="flex items-center rounded-lg border overflow-hidden" style="border-color:var(--line)">
@@ -477,7 +481,7 @@
           <a href="#contact" class="button button-primary hidden md:inline-flex !min-h-[36px] !py-1.5 !px-3 !text-[11px]" data-i18n="nav.contact">Contact</a>
 
           <!-- Hamburger Menu (Mobile) -->
-          <button id="menuToggle" class="xl:hidden flex h-8 w-8 items-center justify-center rounded-lg border flex-shrink-0 ml-0.5" style="border-color:var(--line);background:color-mix(in srgb,var(--paper) 60%,white);color:var(--ink)" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <button id="menuToggle" class="xl:hidden flex h-8 w-8 items-center justify-center rounded-lg border flex-shrink-0 ml-1" style="border-color:var(--line);background:color-mix(in srgb,var(--paper) 60%,white);color:var(--ink)" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
             <i id="menuIcon" class="fa-solid fa-bars text-sm"></i>
           </button>
         </div>
@@ -804,6 +808,18 @@
             <p class="mt-4 text-sm leading-7 flex-grow" style="color:var(--muted)" data-i18n="cred.c3d">Completed an intensive one-year advanced English course designed to master fluency, comprehension, and high-level grammar.</p>
             <div class="mt-6 border-t pt-4" style="border-color:var(--line)"><p class="text-xs font-bold">World English Institute</p><p class="text-[10px]" style="color:var(--muted)">2021</p></div>
           </article>
+
+          <!-- UPDATED dbs.png CARD WITH YOUR DATA -->
+          <article class="cert-card reveal">
+            <div class="cert-icon bg-blue-100 text-blue-700 cursor-pointer hover:opacity-80 transition" onclick="openMedia('dbs.png')" title="Click icon to view certificate"><i class="fa-solid fa-robot text-xl"></i></div>
+            <h3 class="text-lg font-bold" data-i18n="cred.c4t">AI Training (Free Workshop)</h3>
+            <p class="mt-2 text-xs font-semibold uppercase tracking-wider" style="color:var(--muted)" data-i18n="cred.c4cat">AI Proficiency</p>
+            <p class="mt-4 text-sm leading-7 flex-grow" style="color:var(--muted)" data-i18n="cred.c4d">Free 4-hour ai workshop<br>AI tools • Prompt writing • Website • Web app • Video • Music etc.</p>
+            <div class="mt-6 border-t pt-4" style="border-color:var(--line)">
+              <p class="text-xs font-bold" data-i18n="cred.c4org">DESI BUSINESS SCHOOL</p>
+              <p class="text-[10px]" style="color:var(--muted)">06 Dec, 2026</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -956,6 +972,15 @@
         <button class="w-full flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl border transition text-left" style="border-color:var(--line)" onclick="openMedia('nsou.png'); closeCertList();"><div class="min-w-0"><h4 class="font-bold text-sm sm:text-base" data-i18n="cred.c1t">English Honours Degree</h4><p class="text-xs" style="color:var(--muted)">Netaji Subhas Open University (2022)</p></div><i class="fa-solid fa-arrow-right flex-shrink-0" style="color:var(--t-primary)"></i></button>
         <button class="w-full flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl border transition text-left" style="border-color:var(--line)" onclick="openMedia('nptel.png'); closeCertList();"><div class="min-w-0"><h4 class="font-bold text-sm sm:text-base" data-i18n="cred.c2t">Better Spoken English</h4><p class="text-xs" style="color:var(--muted)">NPTEL (IIT Madras) - Elite 85% (2019)</p></div><i class="fa-solid fa-arrow-right flex-shrink-0" style="color:var(--amber)"></i></button>
         <button class="w-full flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl border transition text-left" style="border-color:var(--line)" onclick="openMedia('we.png'); closeCertList();"><div class="min-w-0"><h4 class="font-bold text-sm sm:text-base" data-i18n="cred.c3t">Advanced English Course</h4><p class="text-xs" style="color:var(--muted)">World English Institute (2021)</p></div><i class="fa-solid fa-arrow-right flex-shrink-0" style="color:var(--blue)"></i></button>
+        
+        <!-- NEW DBS ITEM IN MODAL -->
+        <button class="w-full flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl border transition text-left" style="border-color:var(--line)" onclick="openMedia('dbs.png'); closeCertList();">
+          <div class="min-w-0">
+            <h4 class="font-bold text-sm sm:text-base" data-i18n="cred.c4t">AI Training (Free Workshop)</h4>
+            <p class="text-xs" style="color:var(--muted)">DESI BUSINESS SCHOOL (06 Dec, 2026)</p>
+          </div>
+          <i class="fa-solid fa-arrow-right flex-shrink-0" style="color:var(--t-primary)"></i>
+        </button>
       </div>
     </div>
   </div>
@@ -1061,6 +1086,12 @@
           "cred.c2d": "Successfully completed a 12-week rigorous course by IIT Madras, securing an Elite score of 85% in spoken English proficiency.",
           "cred.c3t": "Advanced English Course", "cred.c3cat": "Language Proficiency",
           "cred.c3d": "Completed an intensive one-year advanced English course designed to master fluency, comprehension, and high-level grammar.",
+          
+          "cred.c4t": "AI Training (Free Workshop)", 
+          "cred.c4cat": "AI Proficiency", 
+          "cred.c4d": "Free 4-hour ai workshop<br>AI tools • Prompt writing • Website • Web app • Video • Music etc.", 
+          "cred.c4org": "DESI BUSINESS SCHOOL",
+          
           "cred.modalTitle": "Verified Certifications", "cred.modalSub": "Select a certificate to view it in high resolution.",
           "gal.eyebrow": "Professional Gallery",
           "gal.title": "Learning spaces & <span class=\"gradient-text\">recognition.</span>",
@@ -1183,6 +1214,12 @@
           "cred.c2d": "IIT মাদ্রাজের ১২ সপ্তাহের কঠোর কোর্স সফলভাবে সম্পন্ন করেছেন, স্পোকেন ইংরেজি দক্ষতায় ৮৫% এলিট স্কোর অর্জন করেছেন।",
           "cred.c3t": "অ্যাডভান্সড ইংরেজি কোর্স", "cred.c3cat": "ভাষা দক্ষতা",
           "cred.c3d": "সাবলীলতা, বোধগম্যতা ও উচ্চ-স্তরের ব্যাকরণে দক্ষতা অর্জনের জন্য ডিজাইন করা এক বছরের নিবিড় অ্যাডভান্সড ইংরেজি কোর্স সম্পন্ন করেছেন।",
+          
+          "cred.c4t": "এআই ট্রেনিং (ফ্রি ওয়ার্কশপ)", 
+          "cred.c4cat": "এআই দক্ষতা", 
+          "cred.c4d": "Free 4-hour ai workshop<br>AI tools • Prompt writing • Website • Web app • Video • Music etc.", 
+          "cred.c4org": "DESI BUSINESS SCHOOL",
+
           "cred.modalTitle": "যাচাইকৃত সার্টিফিকেশন", "cred.modalSub": "উচ্চ রেজোলিউশনে দেখতে একটি সার্টিফিকেট নির্বাচন করুন।",
           "gal.eyebrow": "পেশাগত গ্যালারি",
           "gal.title": "শিক্ষার স্থান ও <span class=\"gradient-text\">স্বীকৃতি।</span>",
@@ -1222,7 +1259,7 @@
         document.querySelectorAll("[data-i18n]").forEach(el => {
           const key = el.getAttribute("data-i18n");
           const val = I18N[lang] && I18N[lang][key];
-          if (val != null) el.textContent = val;
+          if (val != null) el.innerHTML = val; // Changed to innerHTML to support line breaks
         });
         document.querySelectorAll("[data-i18n-html]").forEach(el => {
           const key = el.getAttribute("data-i18n-html");
@@ -1513,6 +1550,7 @@
           addListItem('Bachelor of Arts (Honours) in English — Netaji Subhas Open University (NSOU), 2022');
           addListItem('Advanced English Course — World English Institute, 2020 - 2021');
           addListItem('Better Spoken English (Elite - 85%) — NPTEL (IIT Madras), 2019');
+          addListItem('AI Training (Free Workshop) — DESI BUSINESS SCHOOL, 06 Dec, 2026');
           y += 4;
           sectionTitle('Professional Experience');
           doc.setTextColor(...green); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
